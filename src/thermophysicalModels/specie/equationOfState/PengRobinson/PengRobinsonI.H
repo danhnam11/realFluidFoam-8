@@ -77,7 +77,7 @@ inline Foam::scalar Foam::PengRobinson<Specie>::dZdT(scalar p, scalar T) const
     return (numerator/(3*pow(Z(p,T),2.0)-2*Z(p,T)+A-B-B*B));
     */
     const scalar aAlpha = coef1_ - coef2_*sqrt(T) + coef3_*T;
-    const scalar daAlpha = -coef2_/(2.0*sqrt(T) + coef3_);
+    const scalar daAlpha = -coef2_/(2.0*sqrt(T)) + coef3_; //Nam, fixed bug
     const scalar A = aAlpha*p/sqr(RR*T);
     //const scalar dA = p*(coef3_ - coef1_/T)/(0.5*RR*T*RR*T); //wrong derivation
     const scalar dA = p*(daAlpha - 2.0*aAlpha/T)/sqr(RR*T); //fixed bug by Han Yu
