@@ -29,7 +29,7 @@ gradSchemes
 
 divSchemes
 {
-    default             Gauss limitedLinear 1;
+    default             Gauss linear;
     div(phi,U)          Gauss limitedLinearV 1;
     div(phi,Yi)         Gauss limitedLinear01 1;
     div(phi,h)          Gauss limitedLinear 1;
